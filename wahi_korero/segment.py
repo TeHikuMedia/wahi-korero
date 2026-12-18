@@ -496,14 +496,15 @@ class Segmenter(object):
                 self.min_caption_len_ms is not None
                 or self.max_caption_len_ms is not None
             ):
-                segments = self._caption_merger(segments)
 
-        # Use adaptive regression if max length
-        if self.max_caption_len_ms and aggression < 3:
-            # print("\t" * int(aggression - 1), "break max", aggression, offset)
-            segments = self._enforce_max_length(
-                segments, og_audio, aggression + 1, offset
-            )
+                # Use adaptive regression if max length
+                if self.max_caption_len_ms and aggression < 3:
+                    # print("\t" * int(aggression - 1), "break max", aggression, offset)
+                    segments = self._enforce_max_length(
+                        self._caption_merger(segments), og_audio, aggression + 1, offset
+                    )
+
+                segments = self._caption_merger(segments)
 
         for segment in segments:
             if _aggression:
@@ -919,21 +920,26 @@ class Segmenter(object):
         while segment is not None:
             next_segment = next(segments, None)
 
-            # print(
-            #     "1." + "\t" * int(aggression - 1),
-            #     segment,
-            #     next_segment,
-            #     f"offset = {offset}",
-            # )
+            print(
+                "1." + "\t" * int(aggression - 1),
+                segment,
+                next_segment,
+                f"offset = {offset}",
+            )
 
             if segment[1] - segment[0] > max_len:
+                print("this")
                 sub_offset = offset + segment[0]
-                # print(
-                #     "2." + "\t" * int(aggression - 1),
-                #     "recurse with sub_offset",
-                #     sub_offset,
-                # )
-                # print("3." + "\t" * int(aggression - 1), segment, "<== breaking down")
+                print(
+                    "2." + "\t" * int(aggression - 1),
+                    "recurse with sub_offset",
+                    sub_offset,
+                )
+                print(
+                    "3." + "\t" * int(aggression - 1),
+                    f"{segment[0] + 0}, {segment[1] + 0}",
+                    "<== breaking down",
+                )
                 sliced_audio = audio[segment[0] * 1000 : segment[1] * 1000]
                 with NamedTemporaryFile(suffix=".wav") as sub_audio:
                     sliced_audio.export(sub_audio.name)
@@ -943,7 +949,7 @@ class Segmenter(object):
 
                     prev_seg = next(sub_segments)
                     while (seg := next(sub_segments, None)) is not None:
-                        # print("4.0" + "\t" * int(aggression - 1), prev_seg, seg)
+                        print("4.0" + "\t" * int(aggression - 1), prev_seg, seg)
 
                         if seg[0] < prev_seg[0] and seg[1] < prev_seg[1]:
                             # print(
@@ -984,17 +990,17 @@ class Segmenter(object):
                             prev_seg = seg[0] + segment[0], seg[1] + segment[0], seg[2]
 
                         else:
-                            # print(
-                            #     "4.3" + "\t" * int(aggression - 1),
-                            #     "TODO: Add explanation",
-                            # )
+                            print(
+                                "4.3" + "\t" * int(aggression - 1),
+                                "TODO: Add explanation",
+                            )
                             yield (
                                 round(prev_seg[0] + segment[0], 8),
                                 round(prev_seg[1] + segment[0], 8),
                                 prev_seg[2],
                             )
                             prev_seg = seg
-                        # print("5.\t" * int(aggression - 1), prev_seg, seg)
+                        print("5.\t" * int(aggression - 1), prev_seg, seg)
 
                     # Final yield at end of loop
                     # If 2 nested recurses finish at the end, we need to skip.
@@ -1086,4 +1092,4 @@ class Segmenter(object):
 
             segment = next_segment
 
-        # print("\t" * int(aggression - 1), "exit max")
+        print("\t" * int(aggression - 1), "exit max")
