@@ -2,7 +2,7 @@ from setuptools import setup
 
 setup(
     name="wahi-korero",
-    version="v0.7.7",
+    version="v0.7.8",
     description="A tool for identifying and extracting segments of speech in audio.",
     url="https://github.com/TeHikuMedia/wahi-korero",
     author="@craigthelinguist, @kmahelona",

@@ -36,6 +36,9 @@ def _quadraphonic_to_mono(audio):
         audio.export(fpath_in, audio_format="wav")
         ffmpeg_cmd = [
             "ffmpeg",
+            "-hide_banner",
+            "-loglevel",
+            "error",
             "-y",  # overwrite output files without asking
             "-i",
             fpath_in,
