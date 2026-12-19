@@ -103,3 +103,14 @@ pytest tests
 
 
 
+
+### Public Audio used in Tests
+
+MCPON, USN, Public domain, via Wikimedia Commons
+<a href="https://commons.wikimedia.org/wiki/File:MCPON%27s_speech_to_USS_George_Washington%27s_crew_(April_2022).mp3">MCPON, USN</a>, Public domain, via Wikimedia Commons
+
+John F. Kennedy Presidential Library & Museum, Boston, Massachusetts, Public domain, via Wikimedia Commons
+<a href="https://commons.wikimedia.org/wiki/File:Day_of_Affirmation_Address_-_Robert_F._Kennedy.ogg">John F. Kennedy Presidential Library &amp; Museum, Boston, Massachusetts</a>, Public domain, via Wikimedia Commons
+
+National Archives and Records Administration, Public domain, via Wikimedia Commons
+<a href="https://commons.wikimedia.org/wiki/File:New_York_City_-_Madison_Square_Garden_address_on_American_desire_for_peace_-_DPLA_-_6bbf6e60bd78c0a1d7b9829264dd7056.mp3">National Archives and Records Administration</a>, Public domain, via Wikimedia Commons

@@ -44,6 +44,9 @@ class SubAudioSegment:
         if self.start and self.stop:
             ffmpeg_cmd = [
                 "ffmpeg",
+                "-hide_banner",
+                "-loglevel",
+                "error",
                 "-y",
                 "-i",
                 self.get_file_path(),
@@ -58,6 +61,9 @@ class SubAudioSegment:
         else:
             ffmpeg_cmd = [
                 "ffmpeg",
+                "-hide_banner",
+                "-loglevel",
+                "error",
                 "-y",
                 "-i",
                 self.get_file_path(),
@@ -120,6 +126,7 @@ class MyAudioSegment(SubAudioSegment):
         p = subprocess.Popen(
             [
                 "ffprobe",
+                "-hide_banner",
                 "-v",
                 "error",
                 "-show_entries",
@@ -180,6 +187,9 @@ class MyAudioSegment(SubAudioSegment):
             try:
                 ffmpeg_cmd = [
                     "ffmpeg",
+                    "-hide_banner",
+                    "-loglevel",
+                    "error",
                     "-y",  # overwrite output files without asking
                     "-i",
                     self.get_file_path(),
@@ -232,6 +242,9 @@ class MyAudioSegment(SubAudioSegment):
             try:
                 ffmpeg_cmd = [
                     "ffmpeg",
+                    "-hide_banner",
+                    "-loglevel",
+                    "error",
                     "-y",  # overwrite output files without asking
                     "-i",
                     self.get_file_path(),
@@ -275,6 +288,9 @@ class MyAudioSegment(SubAudioSegment):
             ffmpeg_cmd = (
                 [
                     "ffmpeg",
+                    "-hide_banner",
+                    "-loglevel",
+                    "error",
                     "-y",  # overwrite output files without asking
                     "-i",
                     self.get_file_path(),
