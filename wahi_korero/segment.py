@@ -944,7 +944,6 @@ class Segmenter(object):
 
             if segment[1] - segment[0] > max_len:
                 recursed = True
-                logger.debug("this")
                 sub_offset = offset + segment[0]
                 logger.debug(
                     "2." + "\t" * int(aggression - 1),
@@ -1107,12 +1106,9 @@ class Segmenter(object):
                 # logger.debug("7." + "\t" * int(aggression - 1), segment)
                 yield round(segment[0], 8), round(segment[1], 8), segment[2]
 
-            if aggression == 3:
-                print(segment, next_segment)
             if not recursed:
                 segment = next_segment
             else:
-                print(segment, next_segment)
                 segment = None
 
         logger.debug("\t" * int(aggression - 1), "exit max")
