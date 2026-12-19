@@ -615,6 +615,7 @@ class SegmenterIntegrationTests(unittest.TestCase):
                                 )
 
                                 # Captions must be sequentially increasing.
+                                # TODO: fix case where end==start
                                 assert end >= start
 
                                 dt = end - start
@@ -656,8 +657,6 @@ class SegmenterIntegrationTests(unittest.TestCase):
                                     )
 
                                 seg = next_seg
-                            # Validate captions
-
                             print()
                     del segmenter
 
